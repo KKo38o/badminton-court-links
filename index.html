@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>コート配信リンク集</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+      background: #f4f6f8;
+      color: #111827;
+      padding: 12px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .card {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1f2937;
+      text-decoration: none;
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .fallback-label {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="tabs" class="tabs" role="tablist" aria-label="日付選択"></div>
+  <main id="grid" class="grid"></main>
+
+  <script>
+    const DATES = ["12/24", "12/25", "12/26", "12/27"];
+    const DATA = {
+      1: ["https://www.youtube.com/watch?v=0zsA1ez0O5o", "https://www.youtube.com/watch?v=tAcFj9zF-5A", "https://www.youtube.com/watch?v=tqaTyDHk8EM", "https://www.youtube.com/watch?v=bc_cg1cGUtE"],
+      2: ["https://www.youtube.com/watch?v=Wx-GkqNYfMQ", "https://www.youtube.com/watch?v=wx8WSK-xwLk", "https://www.youtube.com/watch?v=zuNBW6xWiYY", "https://www.youtube.com/watch?v=qFgE0tE3OwY"],
+      3: ["https://www.youtube.com/watch?v=tMAnD6i6p-I", "https://www.youtube.com/watch?v=mBcjDg3u1YQ", "https://www.youtube.com/watch?v=KOx2aslafAo&pp=0gcJCfMIAYcqIYzv", "https://www.youtube.com/watch?v=ugAzyfsFVI8"],
+      4: ["https://www.youtube.com/watch?v=ufhhx6MIcxA", "https://www.youtube.com/watch?v=-vMgUMCwJY8&pp=0gcJCfMIAYcqIYzv", "https://www.youtube.com/watch?v=cqCKV9kBHPk", "https://www.youtube.com/watch?v=dorXx_mpdzk"],
+      5: ["https://www.youtube.com/watch?v=AktaNWy9qk8", "https://www.youtube.com/watch?v=q9WX63R7A0w", "https://www.youtube.com/watch?v=dOeML0V-tP8", "https://www.youtube.com/watch?v=kjbWnDwDHbw"],
+      6: ["https://www.youtube.com/watch?v=73UQ2jl6OM8", "https://www.youtube.com/watch?v=XahO4c_3rdk", "https://www.youtube.com/watch?v=ZUm-WjAAqcQ", "https://www.youtube.com/watch?v=iaWhA-tSVCg"],
+      7: ["https://www.youtube.com/watch?v=f3chb7-zjQE", "https://www.youtube.com/watch?v=IWA2UsiZAI4", "https://www.youtube.com/watch?v=xR4t4eqLZug", "https://www.youtube.com/watch?v=OUMt03ZOYqE"],
+      8: ["https://www.youtube.com/watch?v=B0G7fzmvXLQ", "https://www.youtube.com/watch?v=vzbqwWdNCLM", "https://www.youtube.com/watch?v=rHvkm7k3Gzo", "https://www.youtube.com/watch?v=rCytfIORm30"],
+      9: ["https://www.youtube.com/watch?v=A4eOajfCq_I", "https://www.youtube.com/watch?v=GN0C70RrHuw", "https://www.youtube.com/watch?v=qoyQNVOCZLU", "https://www.youtube.com/watch?v=XykTvUsSUE0"],
+      10: ["https://www.youtube.com/watch?v=SfXclkLnSiw&pp=0gcJCfMIAYcqIYzv", "https://www.youtube.com/watch?v=u8QztxCucuk", "https://www.youtube.com/watch?v=1WyOkOvSM6E", "https://www.youtube.com/watch?v=dtfBS6zFaKc"],
+      11: ["https://www.youtube.com/watch?v=YtBhKdsmx_w", "https://www.youtube.com/watch?v=_bWN72IMrs0&pp=0gcJCfMIAYcqIYzv", "https://www.youtube.com/watch?v=-vCcB_Jf364", "https://www.youtube.com/watch?v=O6Ly5REgr18"],
+      12: ["https://www.youtube.com/watch?v=Rzocdcgzqkk", "https://www.youtube.com/watch?v=hXoZDut2bS0", "https://www.youtube.com/watch?v=MZ-eKKtwysw", "https://www.youtube.com/watch?v=3KxP6lLBlV0"],
+      13: ["https://www.youtube.com/watch?v=eNBj0VuBFhc", "https://www.youtube.com/watch?v=CIiLdphYTNg", "https://www.youtube.com/watch?v=oFisIxUiUxU", "https://www.youtube.com/watch?v=FGsKUt1iy0o"],
+      14: ["https://www.youtube.com/watch?v=RnRbBAuRnb0", "https://www.youtube.com/watch?v=gLcSkbU_K4k", "https://www.youtube.com/watch?v=1PkhWU2Tisc", "https://www.youtube.com/watch?v=M-XN6rjFaOM"],
+      15: ["https://www.youtube.com/watch?v=90GkOMUmyoo", "https://www.youtube.com/watch?v=_KY2uMe9sW0", "https://www.youtube.com/watch?v=vdKr5fN_H9g", "https://www.youtube.com/watch?v=rw5rraKLj0M"],
+      16: ["https://www.youtube.com/watch?v=90GkOMUmyoo", "https://www.youtube.com/watch?v=VsZossDkBNw", "https://www.youtube.com/watch?v=X8SKYHxo4-Q", "https://www.youtube.com/watch?v=WcwIEhAVN7c"],
+      17: ["https://www.youtube.com/watch?v=N1nna406Gh4", "https://www.youtube.com/watch?v=Ut_QU03Rz9I", "https://www.youtube.com/watch?v=SMoIHm6glP0", "https://www.youtube.com/watch?v=EHs60ITQJXk"],
+      18: ["https://www.youtube.com/watch?v=kxF59lDNRHU", "https://www.youtube.com/watch?v=Ai3JfAy2WT8", "https://www.youtube.com/watch?v=ViYTbQIb6Ak&pp=0gcJCfMIAYcqIYzv", "https://www.youtube.com/watch?v=fp3opE_7nZU"]
+    };
+
+    function getDefaultDate() {
+      const now = new Date();
+      const mm = now.getMonth() + 1;
+      const dd = now.getDate();
+      const key = `${mm}/${dd}`;
+      return DATES.includes(key) ? key : DATES[0];
+    }
+
+    function extractVideoId(url) {
+      const m = url.match(/(?:v=|youtu\.be\/|\/live\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    let currentDate = getDefaultDate();
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      DATES.forEach((d) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (d === currentDate ? " active" : "");
+        btn.textContent = d;
+        btn.addEventListener("click", () => {
+          currentDate = d;
+          renderTabs();
+          renderGrid();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const dateIndex = DATES.indexOf(currentDate);
+      const gridEl = document.getElementById("grid");
+      gridEl.innerHTML = "";
+
+      for (let court = 1; court <= 18; court++) {
+        const url = DATA[court][dateIndex];
+        const videoId = extractVideoId(url);
+
+        const link = document.createElement("a");
+        link.className = "card";
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = `${currentDate} / ${court}コート`;
+        link.appendChild(badge);
+
+        if (videoId) {
+          const img = document.createElement("img");
+          img.alt = `${currentDate} 第${court}コート`;
+          img.src = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+          let step = 0;
+          img.onerror = () => {
+            if (step === 0) {
+              step = 1;
+              img.src = `https://img.youtube.com/vi/${videoId}/default.jpg`;
+            } else {
+              img.remove();
+              const fb = document.createElement("div");
+              fb.className = "fallback-label";
+              fb.textContent = `第${court}コート`;
+              link.appendChild(fb);
+            }
+          };
+          link.appendChild(img);
+        } else {
+          const fb = document.createElement("div");
+          fb.className = "fallback-label";
+          fb.textContent = `第${court}コート`;
+          link.appendChild(fb);
+        }
+
+        gridEl.appendChild(link);
+      }
+    }
+
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
