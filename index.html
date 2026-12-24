@@ -13,6 +13,21 @@
       color: #111827;
       padding: 12px;
     }
+    .result-link-wrap {
+      margin-bottom: 10px;
+    }
+    .result-link {
+      display: block;
+      text-align: center;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      color: #059669;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
     .tabs {
       display: flex;
       gap: 8px;
@@ -84,6 +99,11 @@
   </style>
 </head>
 <body>
+  <div class="result-link-wrap">
+    <a class="result-link" href="https://badminton.greater.jp/going/es/2026/result.htm" target="_blank" rel="noopener noreferrer">
+      試合結果・速報はこちら ↗
+    </a>
+  </div>
   <div id="tabs" class="tabs" role="tablist" aria-label="日付選択"></div>
   <main id="grid" class="grid"></main>
 
